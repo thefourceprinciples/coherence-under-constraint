@@ -204,7 +204,7 @@ def validate_citation() -> None:
     expected = {
         "cff-version": "1.2.0",
         "version": "0.2.0-draft.1",
-        "license": "MIT",
+        "license": "AGPL - 3.0",
     }
     for field, value in expected.items():
         if str(data.get(field)) != value:
