@@ -4,7 +4,7 @@
 
 [![Status: Draft research program](https://img.shields.io/badge/status-draft%20research%20program-8a6d3b)](CHARTER.md)
 [![Version: 0.2.0-draft.1](https://img.shields.io/badge/version-0.2.0--draft.1-4c6ef5)](VERSION.md)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 **Author:** Gage Fry  
 **Lineage:** The Fource Principles / Framework Garden  
@@ -260,7 +260,7 @@ Suggested draft citation:
 
 ## License
 
-Code and repository documentation are released under the [MIT License](LICENSE), unless a file states otherwise.
+Code and repository documentation are released under the [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE), unless a file states otherwise.
 
 ---
 
