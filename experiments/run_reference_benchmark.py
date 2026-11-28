@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List
 
-ROOT = Path(__file__).resolve().parents
+ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -114,6 +114,8 @@ def run_model_comparison(
         }
 
     return summary
+
+
 def run_throughput_window_probe(
     seeds: List[int],
     base_params: Dict[str, Any],
@@ -150,7 +152,7 @@ def run_throughput_window_probe(
 
 def execute_benchmark(write_manifest: bool = True) -> Dict[str, Any]:
     """Execute the full v0.2 benchmark protocol and emit a reproducibility manifest."""
-    seeds = [7, 19, 42, 73, 101]
+    seeds = list(range(7, 12))
     base_params = asdict(ModularNetworkConfig())
     base_params.pop("coupling_mode")
     base_params.pop("seed")
