@@ -137,7 +137,7 @@ Each claim has a falsifier. Machine-readable records live in [`canon/claims.yml`
 | Fource Sub-Theorem | Conditional hypothesis-bearing mechanism |
 | Darkness Functional | Derived diagnostic requiring calibration |
 | Existing oscillator scripts | Toy computational prototypes |
-| Reference benchmark | Designed; implementation pending |
+| Reference benchmark | Implemented (`src/cuc_core.py` & `experiments/run_reference_benchmark.py`); empirical calibration pending |
 | Cross-domain applications | Mappings requiring independent evidence |
 | Universal-law claim | Not made |
 | Empirical validation | Not yet achieved |
