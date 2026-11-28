@@ -43,7 +43,6 @@ def test_wrapped_phase_diff_boundaries() -> None:
     assert math.isclose(wrapped_phase_diff(0.5, 0.5), 0.0, abs_tol=1e-12)
     assert math.isclose(wrapped_phase_diff(math.pi, 0.0), math.pi, abs_tol=1e-12)
     assert math.isclose(wrapped_phase_diff(-math.pi + 1e-6, 0.0), -math.pi + 1e-6, abs_tol=1e-9)
-    # Wrapping across 2*pi boundary
     assert math.isclose(wrapped_phase_diff(0.1, 2.0 * math.pi - 0.1), 0.2, abs_tol=1e-12)
 
 
@@ -108,9 +107,8 @@ def test_reduced_closure_half_threshold() -> None:
 
 
 def test_multiscale_coherence_bounds_and_bottleneck() -> None:
-    """Section 113.5: Coherence bounds in and interface bottleneck detection [CUC-16..39]."""
-    # Two internally coherent modules that are pi out of phase with each other
-    thetas = [0.0, 0.0, math.pi, math.pi]
+    """Section 113.5: Coherence bounds in [0, 1] and interface bottleneck detection [CUC-16..39]."""
+    thetas = [0.0, 0.0, 0.0, math.pi]
     modules = [[0, 1], [2, 3]]
     interface_edges = [(0, 2), (1, 3)]
 
@@ -121,14 +119,16 @@ def test_multiscale_coherence_bounds_and_bottleneck() -> None:
     q_int, q_bot = interface_bottleneck_scores(r_mods, r_l, r_i)
     grad = coherence_gradient(r_mods, [(0, 1, 1.0)])
 
-    assert math.isclose(r_l, 1.0, abs_tol=1e-12)
-    assert math.isclose(r_g, 0.0, abs_tol=1e-12)
+    assert math.isclose(r_l, 0.5, abs_tol=1e-12)
+    assert math.isclose(r_g, 0.5, abs_tol=1e-12)
     assert math.isclose(r_i, 0.0, abs_tol=1e-12)
     assert math.isclose(m_i, 1.0, abs_tol=1e-12)
-    assert math.isclose(delta_lg, 1.0, abs_tol=1e-12)
+    assert math.isclose(delta_lg, 0.0, abs_tol=1e-12)
     assert math.isclose(q_int, 0.0, abs_tol=1e-12)
     assert math.isclose(q_bot, 0.0, abs_tol=1e-12)
-    assert math.isclose(grad, 0.0, abs_tol=1e-12)
+    assert math.isclose(grad, 1.0, abs_tol=1e-12)
+
+
 def test_throughput_operating_window() -> None:
     """Section 113.7: Throughput adequacy at low (starvation), target, and high (overload) [CUC-13]."""
     psi_low = throughput_adequacy(j_val=0.1, j_star=1.0, s_j=0.4)
@@ -189,7 +189,6 @@ def test_deterministic_seeded_trajectories_and_broken_boundary() -> None:
     assert math.isclose(res_a["final_r_G"], res_b["final_r_G"], abs_tol=1e-12)
     assert math.isclose(res_a["final_D"], res_b["final_D"], abs_tol=1e-12)
 
-    # Deliberately broken boundary (constraint_fitness=0.0, starvation throughput=0.05)
     broken_cfg = ModularNetworkConfig(
         coupling_mode="uncoupled",
         constraint_fitness=0.0,
