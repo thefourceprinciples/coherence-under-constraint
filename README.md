@@ -173,6 +173,8 @@ The next core experiment is a modular oscillator benchmark that manipulates inde
 
 Primary outcomes include global, local, and interface coherence; organization distance; survival; failure time; return time; and repair cost. Ordinary Kuramoto-style coupling, amplitude-only weighting, phase-error-only weighting, topology-only models, and flexible statistical predictors serve as competing baselines.
 
+### Run the v0.2 reference benchmark & tests
+
 See [experiments/README.md](experiments/README.md).
 
 ## Existing simulations
