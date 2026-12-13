@@ -6,7 +6,7 @@
 
 [![Status: Draft research program](https://img.shields.io/badge/status-draft%20research%20program-8a6d3b)](CHARTER.md)
 [![Version: 0.2.0-charter](https://img.shields.io/badge/version-0.2.0--charter-4c6ef5)](VERSION.md)
-[![License: AGPL-3.0](https://shields.io)](LICENSE)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 
 
 **Author:** Gage Fry  
