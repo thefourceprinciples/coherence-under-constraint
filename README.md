@@ -5,9 +5,9 @@
 [![DOI](https://zenodo.org/badge/github/1210564552.svg)](https://doi.org/10.5281/zenodo.25140804)
 
 [![Status: Draft research program](https://img.shields.io/badge/status-draft%20research%20program-8a6d3b)](CHARTER.md)
-[![Version: 0.2.0-draft.1](https://img.shields.io/badge/version-0.2.0--draft.1-4c6ef5)](VERSION.md)
-[![License: AGPL-3.0](https://shields.io/license-AGPL--3.0-blue
-)](LICENSE)
+[![Version: 0.2.0-charter](https://shields.io)](VERSION.md)
+[![License: AGPL-3.0](https://shields.io)](LICENSE)
+
 
 **Author:** Gage Fry  
 **Lineage:** The Fource Principles / Framework Garden  
